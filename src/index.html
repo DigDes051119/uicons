@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Uicons Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="window-shell" id="windowShell">
+      <header class="titlebar" id="windowChrome">
+        <div class="titlebar-brand"><span class="brand-mark">U</span><strong>Uicons Studio</strong></div>
+        <div class="titlebar-actions"><button id="themeButton" class="title-icon-button" type="button" aria-label="Переключить тему"></button><span class="title-separator"></span><button class="window-control" data-window-action="minimize" aria-label="Свернуть"><span class="ui-icon" data-ui-icon="minus" aria-hidden="true"></span></button><button class="window-control" data-window-action="toggle-maximize" aria-label="Развернуть"><span class="ui-icon" data-ui-icon="window-maximize" aria-hidden="true"></span></button><button class="window-control close-window" data-window-action="close" aria-label="Закрыть"><span class="ui-icon close-icon" data-ui-icon="cross" aria-hidden="true"></span></button></div>
+      </header>
+      <div class="workspace">
+        <aside class="category-rail"><nav id="categoryList" class="category-rail-list" aria-label="Категории"></nav><button id="railMcpButton" class="rail-mcp" type="button" title="Настройки MCP" aria-label="Открыть настройки MCP"><span>MCP</span></button></aside>
+        <main class="catalog-workspace">
+          <section class="catalog-toolbar">
+            <div class="toolbar-row">
+              <div class="segmented" id="scopeTabs" role="tablist" aria-label="Режим каталога"><span class="segmented-thumb" id="segmentedThumb"></span><button role="tab" data-scope="all" aria-selected="true"><span>Иконки</span><b id="allCount">5 047</b></button><button role="tab" data-scope="favorites" aria-selected="false"><span>Избранное</span><b id="favoriteCount">0</b></button></div>
+              <label class="search-box"><span class="search-ui-icon ui-icon" data-ui-icon="search" aria-hidden="true"></span><input id="searchInput" type="search" placeholder="Поиск" autocomplete="off" /><button id="clearSearch" type="button" aria-label="Очистить поиск" hidden><span class="ui-icon" data-ui-icon="cross" aria-hidden="true"></span></button></label>
+              <div class="toolbar-actions"><button class="control-button" id="sortButton" type="button" aria-pressed="false"><span id="sortIcon" class="ui-icon" data-ui-icon="sort-alpha-down" aria-hidden="true"></span><span id="sortLabel">A → Z</span></button><span class="inspector-toggle-slot" aria-hidden="true"></span></div>
+            </div>
+            <div id="translationHint" class="translation-hint" hidden></div>
+            <div class="tech-rule"></div>
+            <div class="catalog-subtoolbar"><div class="category-title"><h1 id="resultsTitle">Все</h1></div></div>
+          </section>
+          <div class="icon-scroll-shell"><div class="icon-scroll" id="iconScroll"><div class="icon-grid" id="iconGrid" role="tabpanel" aria-live="polite"></div><section class="empty-state" id="emptyState" hidden><div class="empty-icon ui-icon" data-ui-icon="search" aria-hidden="true"></div><h2>Нет подходящих иконок</h2><p>Попробуйте поискать на русском или английском языке.</p><button id="resetFilters" type="button"><span class="ui-icon" data-ui-icon="rotate-right" aria-hidden="true"></span>Сбросить фильтры</button></section></div><span class="grid-corner grid-corner-left" aria-hidden="true"></span><span class="grid-corner grid-corner-right" aria-hidden="true"></span></div>
+          <footer class="pagination-footer"><nav class="pagination" id="pagination" aria-label="Страницы"></nav></footer>
+        </main>
+        <aside class="inspector" id="inspector"><div class="inspector-content"><div class="inspector-stage" id="detailStage"><div id="detailIcon" class="detail-icon"></div></div><section class="detail-title"><h3 id="detailIconName">Выберите иконку</h3><p id="detailCategory">Uicons · Regular Rounded</p></section><dl class="detail-metadata"><div><dt>Название</dt><dd id="detailSlug">—</dd></div><div><dt>Категория</dt><dd id="detailCategoryValue">—</dd></div><div><dt>Формат</dt><dd><span class="format-badge">SVG · Vector</span></dd></div><div><dt>Размер</dt><dd id="detailSize">24 × 24</dd></div><div><dt>Набор</dt><dd>Uicons Regular Rounded</dd></div></dl><section class="keywords-section"><div class="keywords-heading"><strong>Ключевые слова</strong><small>клик для поиска</small></div><div id="detailTags" class="keyword-list"></div></section></div><div class="inspector-actions"><div class="action-matrix"><button id="detailCopy" type="button"><span class="ui-icon" data-ui-icon="copy" aria-hidden="true"></span><b>Копировать</b></button><button id="detailFavorite" type="button" aria-pressed="false"><span class="ui-icon" data-ui-icon="star" aria-hidden="true"></span><b>Избранное</b></button><button id="detailDownload" type="button"><span class="ui-icon" data-ui-icon="download" aria-hidden="true"></span><b>Скачать</b></button></div></div></aside>
+      </div>
+      <button id="inspectorToggle" class="inspector-fly" type="button" title="Развернуть панель" aria-label="Развернуть панель" aria-expanded="false" disabled><span class="ui-icon" data-ui-icon="angle-right" aria-hidden="true"></span></button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="toast-mark">✓</span><span id="toastText"></span></div>
+    <dialog class="mcp-dialog" id="mcpDialog" aria-labelledby="mcpTitle"><form method="dialog"><button class="dialog-close" aria-label="Закрыть" title="Закрыть"><span class="ui-icon" data-ui-icon="cross" aria-hidden="true"></span></button></form><span class="eyebrow">ЛОКАЛЬНОЕ ПОДКЛЮЧЕНИЕ</span><h2 id="mcpTitle">MCP-сервер Uicons</h2><p>Подключите локальный каталог к любому MCP-клиенту. Агент сможет искать иконки и получать SVG.</p><div class="mcp-info"><span>Команда</span><pre id="mcpConfig"></pre></div><button class="copy-config" id="copyMcpConfig" type="button"><span class="ui-icon" data-ui-icon="copy" aria-hidden="true"></span>Копировать конфигурацию</button><div class="mcp-tools"><span>Инструменты</span><code>search_icons</code><code>get_icon_svg</code><code>get_pack_info</code></div></dialog>
+    <script src="renderer.js"></script>
+  </body>
+</html>

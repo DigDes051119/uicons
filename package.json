@@ -1,0 +1,77 @@
+{
+  "name": "uicons-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Uicons catalog with a standard MCP stdio server",
+  "author": "DigDes051119",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DigDes051119/uicons.git"
+  },
+  "main": "electron/main.cjs",
+  "scripts": {
+    "index:icons": "node scripts/build-index.mjs",
+    "prepare:mcp": "node scripts/prepare-mcp.mjs",
+    "start": "electron .",
+    "build:win": "npm run index:icons && npm run prepare:mcp && electron-builder --win nsis",
+    "release:win": "npm run index:icons && npm run prepare:mcp && electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.codex.uiconsstudio",
+    "productName": "Uicons Studio",
+    "asar": true,
+    "directories": {
+      "output": "outputs"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "outputs/mcp",
+        "to": "mcp"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Uicons-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Uicons Studio",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "DigDes051119",
+        "repo": "uicons",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron@38.8.6": true
+  }
+}
