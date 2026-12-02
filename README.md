@@ -49,14 +49,14 @@ Auto-update works for a public repository. For a private repository the app woul
 The recommended path is GitHub Actions. The workflow in `.github/workflows/release.yml` builds and publishes a release when a version tag is pushed:
 
 ```powershell
-npm version 1.0.2 --no-git-tag-version
+npm version 1.0.3 --no-git-tag-version
 git add package.json package-lock.json
-git commit -m "Release 1.0.2"
-git tag v1.0.2
+git commit -m "Release 1.0.3"
+git tag v1.0.3
 git push origin main --tags
 ```
 
-The workflow sets the package version from the tag, builds the installer, and uploads the installer, `latest.yml`, and blockmap to GitHub Releases. Installed clients then pick up `1.0.2` automatically.
+The workflow sets the package version from the tag, builds the installer, and uploads the installer, `latest.yml`, and blockmap to GitHub Releases. Installed clients then pick up `1.0.3` automatically.
 
 To publish from a local machine instead:
 
