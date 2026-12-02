@@ -2,6 +2,14 @@
 
 Uicons Studio is an offline desktop catalog for the bundled Flaticon Uicons Regular Rounded pack. The desktop app is built with Electron. Its local catalog can search English icon names and common Russian equivalents, copy SVG source, save favorites, and expose the pack to MCP-compatible agents.
 
+## Download
+
+The current installer is published on GitHub Releases:
+
+<https://github.com/DigDes051119/uicons/releases/latest>
+
+Send this link to colleagues. They install the app once; subsequent versions arrive automatically.
+
 ## Build the Windows installer
 
 Install dependencies and create the Windows installer:
@@ -11,7 +19,7 @@ npm install
 npm run build:win
 ```
 
-The NSIS installer is written to `outputs/Uicons-Studio-Setup-1.0.0.exe`. The standalone MCP runtime is bundled inside the installed app under `resources/mcp`, so colleagues do not need to keep a separate `mcp` folder next to the executable.
+The NSIS installer is written to `outputs/Uicons-Studio-Setup-<version>.exe`. The standalone MCP runtime is bundled inside the installed app under `resources/mcp`, so colleagues do not need to keep a separate `mcp` folder next to the executable.
 
 ## Updates for colleagues
 
@@ -41,14 +49,14 @@ Auto-update works for a public repository. For a private repository the app woul
 The recommended path is GitHub Actions. The workflow in `.github/workflows/release.yml` builds and publishes a release when a version tag is pushed:
 
 ```powershell
-npm version 1.0.1 --no-git-tag-version
+npm version 1.0.2 --no-git-tag-version
 git add package.json package-lock.json
-git commit -m "Release 1.0.1"
-git tag v1.0.1
+git commit -m "Release 1.0.2"
+git tag v1.0.2
 git push origin main --tags
 ```
 
-The workflow sets the package version from the tag, builds the installer, and uploads the installer, `latest.yml`, and blockmap to GitHub Releases. Installed clients then pick up `1.0.1` automatically.
+The workflow sets the package version from the tag, builds the installer, and uploads the installer, `latest.yml`, and blockmap to GitHub Releases. Installed clients then pick up `1.0.2` automatically.
 
 To publish from a local machine instead:
 
