@@ -19,9 +19,9 @@ await Promise.all([
 ]);
 
 await writeFile(path.join(destination, 'README.txt'), [
-  'Standalone MCP runtime for Uicons Studio.',
-  'Keep this mcp folder beside Uicons-Studio-1.0.0-portable.exe.',
-  'Configure your MCP client with the JSON shown inside the app.',
+  'Bundled MCP runtime for Uicons Studio.',
+  'It is installed together with the app under resources/mcp.',
+  'Configure your MCP client with the JSON shown in the app MCP panel.',
   'The icon pack is Uicons Regular Rounded by Flaticon.'
 ].join('\r\n'), 'utf8');
 
