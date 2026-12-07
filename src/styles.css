@@ -157,6 +157,9 @@ button:disabled{cursor:default}
 .category-button.is-active .category-icon-slot{background:var(--accent-soft)}
 .pagination-footer{bottom:8px}
 .inspector-actions{padding-bottom:22px}
+.scroll-fade{position:absolute;left:0;right:0;z-index:5;height:72px;pointer-events:none}
+.scroll-fade-top{top:0;background:linear-gradient(to bottom,var(--bg-canvas) 0%,transparent 100%)}
+.scroll-fade-bottom{bottom:0;background:linear-gradient(to top,var(--bg-canvas) 0%,transparent 100%)}
 /* Inspector actions: inline pack icons, copy matches the grey favourite button. */
 .action-matrix button{flex-direction:row;gap:8px}
 .action-matrix button:first-child{background:#3A3A3A;color:#FFFFFF}

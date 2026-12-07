@@ -86,6 +86,28 @@ Open the app's MCP panel and copy the client configuration. It points to the bun
 
 Tools: `search_icons`, `get_icon_svg`, and `get_pack_info`. Resource URIs: `uicons://pack/info` and `uicons://icons/{name}`.
 
+## Deploy the catalog and MCP on Vercel
+
+Vercel can deploy both the browser catalog and a remote MCP endpoint from this repository. Import `DigDes051119/uicons` as a Vercel project and use the default build settings. The configuration in `vercel.json` serves the catalog at the project URL and exposes MCP at:
+
+```text
+https://your-project.vercel.app/api/mcp
+```
+
+The browser's MCP panel copies the required remote configuration automatically. An MCP-compatible agent can connect using:
+
+```json
+{
+  "mcpServers": {
+    "uicons": {
+      "url": "https://your-project.vercel.app/api/mcp"
+    }
+  }
+}
+```
+
+The Vercel endpoint provides the same `search_icons`, `get_icon_svg`, and `get_pack_info` tools as the desktop app. Icon SVG files and Russian search aliases are included with the function at deploy time.
+
 ## Attribution
 
 Uicons by [Flaticon](https://www.flaticon.com/uicons). Review the [Flaticon license](https://www.flaticon.com/legal) for usage conditions.

@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/src/index.html" },
+    { "source": "/styles.css", "destination": "/src/styles.css" },
+    { "source": "/renderer.js", "destination": "/src/renderer.js" },
+    { "source": "/web-bridge.js", "destination": "/src/web-bridge.js" }
+  ],
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "assets/**"
+    }
+  }
+}
